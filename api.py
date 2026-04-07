@@ -4,6 +4,11 @@ from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from ai_logic import analyze_leaf
 from nlp_logic import generate_treatment_plan, pre_scan_image
+from fastapi.responses import FileResponse
+
+@app.get("/")
+async def read_index():
+    return FileResponse('index.html')
 
 app = FastAPI(title="AI Crop Doctor API")
 
